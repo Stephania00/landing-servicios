@@ -1,9 +1,6 @@
 import React from "react";
 import { Link } from "react-scroll";
 
-/**
- * handlers and links for buttons in navbar
- */
 export function NavHandlers({
   nav,
   handleClose,
@@ -12,93 +9,82 @@ export function NavHandlers({
   handleClose: () => void;
 }) {
   return (
-    <ul className={!nav ? "hidden" : "absolute bg-zinc-200 w-full px-8"}>
-      <li className="border-b-2 border-zinc-300 w-full">
+    <ul className={!nav ? "hidden" : "absolute bg-white w-full px-8 shadow-lg"}>
+      <li className="border-b-2 border-gray-200 w-full">
         <Link
           onClick={handleClose}
-          to="home"
+          to="hero"
           smooth
           duration={500}
-          rel="noopener noreferrer"
-          role="link"
-          title="Home"
-          aria-label="Home"
+          className="block py-4 hover:text-blue-500 transition-colors font-montserrat"
         >
-          Home
+          Inicio
         </Link>
       </li>
-      <li className="border-b-2 border-zinc-300 w-full">
+      <li className="border-b-2 border-gray-200 w-full">
         <Link
           onClick={handleClose}
-          to="about"
+          to="solucion"
           smooth
-          offset={-200}
+          offset={-80}
           duration={500}
-          rel="noopener noreferrer"
-          role="link"
-          title="About"
-          aria-label="About"
+          className="block py-4 hover:text-blue-500 transition-colors font-montserrat"
         >
-          About
+          Solución
         </Link>
       </li>
-      <li className="border-b-2 border-zinc-300 w-full">
+      <li className="border-b-2 border-gray-200 w-full">
         <Link
           onClick={handleClose}
-          to="support"
+          to="beneficios"
           smooth
-          offset={-50}
+          offset={-80}
           duration={500}
-          rel="noopener noreferrer"
-          role="link"
-          title="Support"
-          aria-label="Support"
+          className="block py-4 hover:text-blue-500 transition-colors font-montserrat"
         >
-          Support
+          Beneficios
         </Link>
       </li>
-      <li className="border-b-2 border-zinc-300 w-full">
+      <li className="border-b-2 border-gray-200 w-full">
         <Link
           onClick={handleClose}
-          to="platforms"
+          to="proceso"
           smooth
-          offset={-100}
+          offset={-80}
           duration={500}
-          rel="noopener noreferrer"
-          role="link"
-          title="Platforms"
-          aria-label="Platforms"
+          className="block py-4 hover:text-blue-500 transition-colors font-montserrat"
         >
-          Platforms
+          Proceso
         </Link>
       </li>
-      <li className="border-b-2 border-zinc-300 w-full">
+      <li className="border-b-2 border-gray-200 w-full">
         <Link
           onClick={handleClose}
-          to="pricing"
+          to="testimonios"
           smooth
-          offset={-50}
+          offset={-80}
           duration={500}
-          rel="noopener noreferrer"
-          role="link"
-          title="Pricing"
-          aria-label="Pricing"
+          className="block py-4 hover:text-blue-500 transition-colors font-montserrat"
         >
-          Pricing
+          Testimonios
         </Link>
       </li>
 
-      <div className="flex flex-col my-4">
-        <button
-          type="button"
-          className="bg-transparent text-indigo-700 px-8 py-3 mb-4"
+      {/* CTA con colores coherentes */}
+      <div className="py-6">
+        <Link
+          onClick={handleClose}
+          to="cta-final"
+          smooth
+          offset={-80}
+          duration={500}
         >
-          Sign In
-        </button>
-        <button type="button" className="px-8 py-3 bg-indigo-700">
-          Sign Up
-        </button>
+          <button className="w-full bg-gradient-to-r from-blue-500 to-purple-800 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-900 transition-all">
+            Quiero mi landing inteligente
+          </button>
+        </Link>
       </div>
     </ul>
   );
 }
+

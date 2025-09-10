@@ -1,21 +1,23 @@
 import React from "react";
 
-/* populate element with text */
 export function SupportText() {
   return (
-    <div className="px-4 py-12">
-      <h2 className="text-3xl pt-8 text-slate-300 uppercase text-center">
-        Support
+    <div className="text-center mb-12 relative z-10">
+      <h2 className="font-montserrat text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight max-w-4xl mx-auto">
+        Paquetes diseñados para tu{" "}
+        <span className="text-orange-400 font-extrabold">crecimiento</span>
       </h2>
-      <h3 className="sm:text-5xl font-bold py-6 text-center capitalize">
-        Finding the right team
-      </h3>
-      <p className="py-4 sm:text-3xl text-slate-300">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam
-        quaerat quas expedita consequuntur tenetur dolorum dolore aliquid
-        deserunt. Excepturi molestias voluptatem praesentium aut deserunt iusto
-        illo neque tenetur alias voluptate.
+      <p className="font-montserrat text-base sm:text-lg text-white/90 max-w-3xl mx-auto leading-relaxed mb-3">
+        Desde landing profesional hasta automatización completa con IA.
       </p>
+      <div className="font-montserrat text-white font-semibold text-sm">
+        Elige el nivel que necesitas hoy, escala cuando estés listo.
+      </div>
     </div>
   );
 }
+
+
+
+
+
