@@ -1,8 +1,21 @@
 import React from "react";
 
-function About() {
+function PainPoint() {
+  // ✅ Agregar la función de scroll
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const navbarHeight = 80;
+      const elementPosition = element.offsetTop - navbarHeight;
+      window.scrollTo({
+        top: elementPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
-    <section id="about" className="w-full py-20 bg-gray-50 relative overflow-hidden">
+    <section id="solucion" className="w-full py-20 bg-gray-50 relative overflow-hidden">
       {/* Elementos decorativos sutiles como en el Hero */}
       <div className="absolute inset-0 overflow-hidden opacity-30">
         <div className="hidden md:block absolute top-10 right-10 w-20 h-20 border border-gray-300/30 rounded-lg rotate-12"></div>
@@ -13,7 +26,7 @@ function About() {
         <div className="max-w-4xl mx-auto text-center relative z-10">
           
           {/* Título con el mismo estilo que el Hero */}
-          <div className="mb-16">
+          <div className="mb-10">
             <h2 className="font-montserrat text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-8 leading-tight max-w-4xl mx-auto">
               Mientras lees esto, estás perdiendo <span className="text-orange-400 font-extrabold">3 horas</span> de tu día
             </h2>
@@ -71,7 +84,11 @@ function About() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <button className="font-montserrat w-full sm:w-auto bg-white text-indigo-600 hover:bg-gray-50 px-8 py-4 text-lg font-semibold rounded-xl shadow-xl transition-all duration-300 transform hover:scale-105">
+              {/* ✅ AQUÍ está el onClick que navegará a paquetes */}
+              <button 
+                onClick={() => scrollToSection('paquetes')}
+                className="font-montserrat w-full sm:w-auto bg-white text-indigo-600 hover:bg-gray-50 px-8 py-4 text-lg font-semibold rounded-xl shadow-xl transition-all duration-300 transform hover:scale-105"
+              >
                 Quiero mi landing automatizada
               </button>
             </div>
@@ -95,9 +112,7 @@ function About() {
   );
 }
 
-export default About;
-
-
+export default PainPoint;
 
 
 

@@ -1,6 +1,24 @@
 import React from "react";
 
 export default function Hero() {
+  // Función para scroll suave a paquetes
+  const scrollToPaquetes = () => {
+    const element = document.getElementById('paquetes');
+    if (element) {
+      const navbarHeight = 80;
+      const elementPosition = element.offsetTop - navbarHeight;
+      window.scrollTo({
+        top: elementPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  // Función para abrir GitHub
+  const openGitHub = () => {
+    window.open('https://github.com/Stephania00', '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <section 
       id="hero" 
@@ -37,7 +55,6 @@ export default function Hero() {
           tú recuperas tu tiempo
           </span>
         </h1>
-
         
         {/* Subtítulo - También reducido */}
         <p className="font-montserrat text-base sm:text-lg md:text-xl mb-12 max-w-4xl mx-auto text-white/90 leading-relaxed">
@@ -45,13 +62,19 @@ export default function Hero() {
           <span className="font-semibold">Ahorra tiempo, reduce errores, proyecta profesionalismo.</span>
         </p>
         
-        {/* CTAs - SIN cambios */}
+        {/* CTAs - SOLO agregué onClick */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-          <button className="font-montserrat w-full sm:w-auto cta-primary px-8 py-4 text-lg font-semibold rounded-xl shadow-xl transition-all duration-300 transform hover:scale-105">
+          <button 
+            onClick={scrollToPaquetes}
+            className="font-montserrat w-full sm:w-auto cta-primary px-8 py-4 text-lg font-semibold rounded-xl shadow-xl transition-all duration-300 transform hover:scale-105"
+          >
             Quiero mi landing inteligente
           </button>
           
-          <button className="font-montserrat w-full sm:w-auto cta-secondary px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-300">
+          <button 
+            onClick={openGitHub}
+            className="font-montserrat w-full sm:w-auto cta-secondary px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-300"
+          >
             Ver proyectos realizados
           </button>
         </div>

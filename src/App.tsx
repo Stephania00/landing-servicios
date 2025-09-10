@@ -1,24 +1,23 @@
 import React from "react";
-import About from "./components/About";
-import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
-// import Platform from "./components/Platform"; // ❌ COMENTAR
-import Support from "./components/Support";
 import Hero from "./components/Hero";
-import Pricing from "./components/Pricing";
-import CtaFinal from "./components/CtaFinal";  // 🆕 NUEVA SECCIÓN
+import PainPoint from "./components/PainPoint";    // ✅ Correcto
+import Services from "./components/Services";      // ✅ Correcto  
+import Testimonials from "./components/Testimonials"; // ✅ Correcto
+import CtaFinal from "./components/CtaFinal";      // ✅ Correcto
+import Footer from "./components/Footer";          // ✅ Correcto
 
 export default function App() {
   return (
     <>
       <Navbar />
       <Hero />
-      <About />
-      <Support />       {/* Paquetes de servicios */}
-      {/* <Platform /> */} {/* ❌ COMENTAR */}
-      <Pricing />       {/* Testimoniales */}
-      <CtaFinal />      {/* 🆕 Formulario final */}
+      <PainPoint />      {/* Era About - "Mientras lees esto..." */}
+      <Services />       {/* Era Support - "Paquetes de servicios" */}
+      <Testimonials />   {/* Era Pricing - "Casos de Éxito Reales" */}
+      <CtaFinal />       {/* Formulario final */}  
       <Footer />
     </>
   );
 }
+
